@@ -1,0 +1,15 @@
+item,valor_brl,regra,fonte,situacao
+onibus_municipal_brt_vlt,5.00,tarifa unitária (ônibus, BRT, VLT, vans),"Decreto Rio 57.473/2025, vigência 04/01/2026; também no fare_attributes do GTFS (BUC_*, BRT)",adotado (victor 27/11)
+bilhete_unico_carioca,5.00,"até 3 embarques municipais em 3 h (transfer_duration 10800 no GTFS)","Decreto Rio 57.473/2025; GTFS BUC_* transfers=1, 10800 s",adotado (victor 27/11)
+onibus_executivo_A,16.60,tarifa unitária sem integração,GTFS fare_attributes EXEC_A_*,adotado (victor 27/11)
+onibus_executivo_B,21.65,tarifa unitária sem integração,GTFS fare_attributes EXEC_B_*,adotado (victor 27/11)
+onibus_executivo_C,24.85,tarifa unitária sem integração,GTFS fare_attributes EXEC_C_*,adotado (victor 27/11)
+brt_executivo,15.00,tarifa unitária,GTFS fare_attributes BRT_Exec,adotado (victor 27/11)
+metro,7.90,tarifa unitária (Linhas 1/2/4),"Decreto estadual 50.208/2026; reajuste homologado (R$ 8,20) não repassado (notícias fev/2026)",adotado (victor 27/11)
+metro_tarifa_social,5.00,renda até R$ 3.205,20 com BUI,notícias 2026,adotado (victor 27/11)
+trem_supervia,7.60,tarifa unitária,"Agetransp deliberação 1.687 de 16/12/2025 (sem reajuste em 2026)",adotado (victor 27/11)
+trem_com_bilhete_unico,5.00,com Bilhete Único,notícias jan/2026,adotado (victor 27/11)
+integracao_onibus_metro,8.80,integração ônibus municipal + metrô,Tarifaoteca (secundária),adotado (victor 27/11)
+integracao_brt_metro,9.70,integração BRT + metrô,Tarifaoteca (secundária),adotado (victor 27/11)
+bilhete_unico_intermunicipal,9.40,"valor máximo da integração (trem, metrô, ônibus intermunicipal, barcas); renda até R$ 3.205,20","notícias dez/2025 (reajuste de R$ 8,55 para R$ 9,40 em 19/12/2025)",adotado (victor 27/11)
+bicicleta_compartilhada,,plano/viagem do sistema Bike Itaú (Tembici),a pesquisar,pendente

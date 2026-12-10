@@ -1,0 +1,116 @@
+# Produtos derivados e bases volumosas
+# outputs/ fica fora do Git, exceto o CÓDIGO e a documentação essenciais para reproduzir o artigo (10/12/2026):
+# scripts .py/.R/.ps1/.java/.sql e .md de outputs/rio_proposta/consolidado_2026-11-25, as referências (refs.bib)
+# e a tabela de tarifas. O manuscrito (main_pt.tex) entra só depois da publicação. Dados, redes, logs, resultados, bases brutas, rascunhos e scripts exploratórios continuam ignorados.
+outputs/*
+!outputs/rio_proposta/
+outputs/rio_proposta/*
+!outputs/rio_proposta/consolidado_2026-11-25/
+outputs/rio_proposta/consolidado_2026-11-25/**
+!outputs/rio_proposta/consolidado_2026-11-25/**/
+!outputs/rio_proposta/consolidado_2026-11-25/**/*.py
+!outputs/rio_proposta/consolidado_2026-11-25/**/*.R
+!outputs/rio_proposta/consolidado_2026-11-25/**/*.ps1
+!outputs/rio_proposta/consolidado_2026-11-25/**/*.java
+!outputs/rio_proposta/consolidado_2026-11-25/**/*.sql
+!outputs/rio_proposta/consolidado_2026-11-25/**/*.md
+!outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/refs.bib
+!outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/tarifas_2026-11.csv
+
+# Pastas inteiras fora (dados, rodadas anteriores, cópias)
+outputs/rio_proposta/consolidado_2026-11-25/dados_brutos/
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p1/
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p2/
+outputs/rio_proposta/consolidado_2026-11-25/**/versoes_*/
+outputs/rio_proposta/consolidado_2026-11-25/**/lotes_*/
+outputs/rio_proposta/consolidado_2026-11-25/**/exemplos_kml_v*/
+outputs/rio_proposta/consolidado_2026-11-25/**/exemplos_kml_obs/
+outputs/rio_proposta/consolidado_2026-11-25/**/__pycache__/
+outputs/rio_proposta/consolidado_2026-11-25/**/exemplos_kml_p3_v*/**
+!outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/exemplos_kml_p3_v9_2026-12-10_destinos/*.py
+!outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/exemplos_kml_p3_v9_2026-12-10_destinos/*.R
+
+# Relatórios de resultados antigos, notas internas e reciclagem
+outputs/rio_proposta/consolidado_2026-11-25/**/RESULTADOS_*.md
+outputs/rio_proposta/consolidado_2026-11-25/PENDENCIAS.md
+outputs/rio_proposta/consolidado_2026-11-25/RECICLAGEM_*.md
+outputs/rio_proposta/consolidado_2026-11-25/reciclar_*.ps1
+outputs/rio_proposta/consolidado_2026-11-25/**/limpar_*.ps1
+
+# Scripts ligados a dados confidenciais de terceiros (ficam só no disco)
+outputs/rio_proposta/consolidado_2026-11-25/scripts/12_*.py
+outputs/rio_proposta/consolidado_2026-11-25/scripts/13_*.py
+outputs/rio_proposta/consolidado_2026-11-25/scripts/14_*.py
+outputs/rio_proposta/consolidado_2026-11-25/scripts/15_*.py
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/lts_casos_*
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/rotas_bike_c2.R
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/rodar_comparar_lts.ps1
+
+# Ferramentas, testes avulsos e análises superadas
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/md_para_html.py
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/relatorio_md_pdf.py
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/impacto_relevo_p2.py
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/teste_embarques_*.R
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/gps_calibracao/painel_*
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/gps_calibracao/vigia_*
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/exemplos_kml_p3/0[5-9]_*.py
+outputs/rio_proposta/consolidado_2026-11-25/roteamento_p3/exemplos_kml_p3/1[0-4]_*.py
+
+# Rascunhos de figuras (as versões citadas no main_pt.tex ficam)
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figuras_fig1_rev*.py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/fig4_mecanismos_rev[1-3].py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_casos_sobrepostos.py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_casos_sobrepostos_rev[1-3].py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_regra_rev[1-6].py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_casos_detalhados.py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/fig_predios_caminhos*.R
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/basemap/
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figuras/
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/pdf_overleaf/
+
+# Material do RDT 2026 e notas de trabalho (ficam só no disco)
+build_rdt2026_*.py
+artifact.md
+PROMPT_CONTINUIDADE_IA.md
+RDT2026_*
+
+# Cópias de segurança e logs
+*.bak*
+*backup*
+hs_err_pid*.log
+*.log
+
+work/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.gpkg
+*.pbf
+*.dat
+*.rds
+*.pdf
+*.zip
+*.tiff
+*.tif
+*.png
+*.jpg
+*.jpeg
+*.kml
+*.kmz
+
+# Ambientes e caches
+r_lib/
+.Rproj.user/
+.Rhistory
+.RData
+renv/library/
+__pycache__/
+*.pyc
+.cache/
+
+# Dados locais e credenciais
+.env
+.env.*
+*.key
+*.pem
+campaign.sqlite
