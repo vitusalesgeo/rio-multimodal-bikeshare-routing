@@ -2,7 +2,9 @@
 
 Código e documentação do artigo *Ganhos porta a porta da bicicleta compartilhada como primeira e última milha do transporte público* (Rio de Janeiro; manuscrito para o *Journal of Transport Geography*). O estudo compara, para 702 residências e dez prédios de ensino, a melhor viagem só com transporte público (C1) com a melhor viagem que usa a bicicleta compartilhada para chegar ou sair do transporte público (C2), com roteamento porta a porta no R5 (r5r).
 
-O repositório guarda só o essencial para reproduzir os números e as figuras do artigo: o código, a documentação, as referências e a tabela de tarifas. O texto do manuscrito entra depois da publicação. Os dados ficam fora (ver abaixo).
+Dois artigos em inglês partem dos mesmos resultados, com perguntas distintas: um sobre o método, a origem dos ganhos, a robustez e o preço; outro sobre como as escolhas de medida mudam a leitura da desigualdade. Os scripts próprios deles ficam em `artigos_chamadas_2026-12-22/`.
+
+O repositório guarda só o essencial para reproduzir os números e as figuras dos artigos: o código, a documentação, as referências e a tabela de tarifas. O texto do manuscrito entra depois da publicação. Os dados ficam fora (ver abaixo).
 
 ## Por onde começar
 
@@ -15,10 +17,14 @@ Tudo fica em `outputs/rio_proposta/consolidado_2026-11-25/`, caminho citado no a
 | `ESPECIFICACAO_P3.md` | especificação da rodada de roteamento P3 e o porquê de cada regra |
 | `LEIA_ME.md`, `CASOS_ARTIGO.md` | histórico da consolidação e casos citados no texto |
 | `artigo_jtg_2026-12-01/` | `refs.bib` e os scripts das figuras |
+| `artigos_chamadas_2026-12-22/` | análises e figuras próprias dos dois artigos em inglês |
 | `scripts/` | amostra (universo H3, estratos, CNEFE) e relevo (FABDEM) |
 | `roteamento_p3/` | redes, regras de acesso, roteamento, pós-processamento, tarifas, robustez |
 | `roteamento_p3/gps_calibracao/` | validação com as viagens realizadas da SMTR |
 | `roteamento_p3/rede_cicloviaria_2026-12-09/` | infraestrutura cicloviária nos trechos de bicicleta |
+| `roteamento_p3/sensibilidade_destinos_2026-12-28/` | dependência dos resultados em relação aos dez campi |
+| `roteamento_p3/ligacao_campus_alta_capacidade_2026-12-28/` | distância entre os campi e as estações de alta capacidade |
+| `roteamento_p3/ganhos_puc_por_origem_2026-12-28/` | ganhos da PUC-Rio pelo lado de onde se chega de metrô |
 | `roteamento_p3/moto_acesso/` | observação sobre moto por aplicativo (fora dos cenários) |
 
 ## Como reproduzir

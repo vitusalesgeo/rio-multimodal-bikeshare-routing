@@ -61,12 +61,23 @@ outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figuras_fig1_r
 outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/fig4_mecanismos_rev[1-3].py
 outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_casos_sobrepostos.py
 outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_casos_sobrepostos_rev[1-3].py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_casos_sobrepostos_rev[5-9].py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_casos_sobrepostos_rev1[0-3].py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_disparidades_rev[6-9].py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_disparidades_rev1[01].py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/fig_docas_rev2.py
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/fig_fluxograma_rev2.py
 outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_regra_rev[1-6].py
 outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figura_casos_detalhados.py
 outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/fig_predios_caminhos*.R
-outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/basemap/
+outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/basemap/*
+!outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/basemap/mar_osm.py
 outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/figuras/
 outputs/rio_proposta/consolidado_2026-11-25/artigo_jtg_2026-12-01/pdf_overleaf/
+
+# Apresentações e pacotes de depósito (ficam só no disco)
+outputs/rio_proposta/consolidado_2026-11-25/apresentacao_*/
+outputs/rio_proposta/consolidado_2026-11-25/zenodo_pacote_*/
 
 # Material do RDT 2026 e notas de trabalho (ficam só no disco)
 build_rdt2026_*.py

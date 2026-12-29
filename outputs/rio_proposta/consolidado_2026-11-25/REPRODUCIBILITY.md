@@ -4,7 +4,7 @@ This guide lets a reader audit the numbers of the article *Door-to-door gains of
 
 Documents written in Portuguese record the decisions in the order they were taken: `ESPECIFICACAO_P3.md` (specification of the routing round P3), `PREMISSAS_MODELO.md` (full table of model assumptions, with justification and effect), `LEIA_ME.md` and `CASOS_ARTIGO.md`. This file is the entry point for readers.
 
-Updated on 10/12/2026 against manuscript version v41.
+Updated on 29/12/2026 against version v86 of the Portuguese manuscript and version v14 of the English manuscript on routing and coordination. The routing results did not change; the additions are read-only analyses of the same database (stages 20 to 24) and new versions of figures. Two English manuscripts use these results: *Schedule-based door-to-door routing of bike-share and public transport as a single journey* (article A below) and a companion on measurement choices and inequality (article B).
 
 ## 1. What is in the repository and what is not
 
@@ -31,7 +31,7 @@ Updated on 10/12/2026 against manuscript version v41.
 | Fares | Official fare tables of November 2026 and bike-share plans | `roteamento_p3/tarifas_2026-11.csv`, `tarifas.py` |
 | Observed bus trips (validation) | Valid trips published by SMTR in the public BigQuery project `rj-smtr` (`monitoramento.viagem_valida`), November 2026 | `gps_calibracao/00_`, `01_`, `04_*.sql`, then `02_`–`06_` |
 
-Software: R 4.5.1, r5r 2.4.0 (R5 7.5.1), Java 21 (custom classes in `roteamento_p3/java/`, `java_exportador/`, `java_osm/`), Python 3.12 with pandas, numpy, geopandas, shapely, matplotlib and pyproj.
+Software: R 4.5.1, r5r 2.4.0 (R5 7.5.1), Java 21 (custom classes in `roteamento_p3/java/`, `java_exportador/`, `java_osm/`), Python 3.12 with pandas, numpy, geopandas, shapely, matplotlib and pyproj (plus pypdf and pikepdf for `fig_mapas_municipio.py`).
 
 No script depends on a path of the authors' machine. The PowerShell drivers and the Python scripts find the repository root from their own location (override with the environment variable `RIO_ROOT`); the R scripts use paths relative to the repository root, which must be the working directory (the drivers set it). The drivers call `Rscript` from `RSCRIPT`, else from the PATH, else from the default Windows install of R 4.5.1. If a folder `r_lib/` exists at the root (or the folder in `R_LIBS_P3`), R loads packages from it first; the authors used sf 1.1.2, rJava 1.0.18 and data.table 1.18.6.1. IBGE municipal and state boundaries used by the figures go in `dados_brutos/ibge/`.
 
@@ -60,6 +60,13 @@ The mapping of scripts to stages was assembled from the headers and comments of 
 | 17. Spatial disparities | `disparidades_p3.py` | `disparidades_p3.json`, `disparidades_residencias.csv` |
 | 18. Cases shown in the paper | `exemplos_kml_p3/01_selecionar.py`, `02_extrair.R`, `15_selecionar_fig4.py`, `exemplos_kml_p3_v9_2026-12-10_destinos/18_selecionar_fig7_v9.py`, `02_extrair_fig7_v9.R`, `19_tabela_destinos.py` | case geometries for Figs. 4 and 7 |
 | 19. Freeze | `congelar_versao.py` | snapshot with SHA-256 hashes |
+| 20. Gains by end of the trip where the bicycle is used | `ponta_usada_2026-12-10/disparidades_pontas_2026-12-10.py` | `disparidades_pontas_2026-12-10.json` |
+| 21. Dependence on the ten campuses | `sensibilidade_destinos_2026-12-28/sensibilidade_destinos.py` | `01_`–`05_*.csv`, `resultados.json` |
+| 22. Link between campuses and high-capacity stations | `ligacao_campus_alta_capacidade_2026-12-28/01_preparar.py`, `02_caminhadas.R`, `03_analisar.py` | `01_`–`05_*.csv`, `resultados.json` |
+| 23. Gains of PUC-Rio by side of arrival on the metro | `ganhos_puc_por_origem_2026-12-28/ganhos_puc.py` | `00_`–`03c_*.csv`, `resultados.json` |
+| 24. Analyses of the English articles, in `artigos_chamadas_2026-12-22/` | article A: `diagnosticos_v14/diagnosticos.py`, `complemento.py`, `analise_lentes/tarifas_confirmados.py`; article B: `analise_lentes/lentes_medida.py`, `tarifas_confirmados.py`, `destinos_lentes.py` | one JSON per script |
+
+Usage of the Python scripts of stages 21 to 24 (read-only on the database): `python <script> <path of consolidado_2026-11-25>`; those of stage 24 also take the output JSON as second argument. `02_caminhadas.R` runs from the repository root, and stage 20 needs no argument.
 
 Every stage writes to dated or named folders and tables; earlier results are not overwritten.
 
@@ -69,18 +76,22 @@ All figure scripts are in `artigo_jtg_2026-12-01/` and write to `figuras/`. They
 
 | File cited in the manuscript | Script |
 |---|---|
-| `fig0_workflow.pdf` | `fig_fluxograma.py` |
+| `fig0_workflow_rev3.pdf` | `fig_fluxograma_rev3.py` |
 | `fig1_study_area_rev30.pdf` | `figuras_artigo.py` |
 | `fig_predios_ortofoto_rev3.pdf` | `fig_predios_ortofoto.py` (downloads IPP 2024 orthophotos) |
 | `fig2_selection_rule_rev7.pdf` | `figura_regra_rev7.py` |
-| `fig3_gain_distribution_rev3.pdf` | `figuras_artigo.py` |
+| `fig2_selection_rule_rev8.pdf` (article A) | `figura_regra_rev8.py` |
+| `fig3_gain_distribution_rev4.pdf` | `fig5_distribuicao_rev4.py` |
 | `fig4_mechanisms_rev4.pdf` | `fig4_mecanismos_rev4.py` |
-| `fig7_case_{a,b,c,d}_overlay_rev4.pdf` | `figura_casos_sobrepostos_rev4.py` |
-| `fig5_robustness_rev4.pdf` | `figuras_artigo.py` |
+| `fig7_case_{a,b,c,d}_overlay_rev14.pdf` | `exemplos_kml_p3_v9_2026-12-10_destinos/20_arestas_r5_fig7.R`, `basemap/mar_osm.py`, then `figura_casos_sobrepostos_rev14.py` |
+| `fig_map_{a,b,c,d}.pdf` (article A) | `artigos_chamadas_2026-12-22/figuras_scripts/fig_mapas_municipio.py`, on the four files above |
+| `fig_workflow_multra.pdf` (article A) | `artigos_chamadas_2026-12-22/figuras_scripts/fig_workflow_multra.py` |
+| `fig_lenses.pdf` (article B) | `artigos_chamadas_2026-12-22/figuras_scripts/fig_lenses.py` |
+| `fig5_robustness_rev5.pdf` | `figura_robustez_rev5.py` |
 | `fig8_rede_cicloviaria_rev1.pdf` | `figura_rede_cicloviaria.py` |
-| `fig6_disparities_rev5.pdf` | `figura_disparidades_rev5.py` |
+| `fig6_disparities_rev12.pdf` | `figura_disparidades_rev12.py` |
 | `fig7_income_commitment_rev4.pdf` | `figuras_artigo.py` |
-| `fig8_docks.pdf` | `docas_utilidade.py`, then `fig_docas.py` |
+| `fig8_docks_rev3.pdf` | `docas_utilidade.py`, then `fig_docas_rev3.py` |
 
 ## 5. From paper symbols to database columns
 
@@ -145,7 +156,7 @@ statistics.median(r[0] for r in q("select ganho_janela_s from rot_p3_resumo wher
 
 These queries were run on 10/12/2026 and returned the values in the comments. The same queries on the tables with a suffix (`rot_p3_resumo_basico`, `_lts3`, `_sem_exec`, `_teto`, `_g2m_com_exec_basico`, `_basico_e5`, …) give the robustness and validation results.
 
-Other numbers: income share in `roteamento_p3/auditoria_tarifas_p3.json` (entries `BU|R1`, `BU|R2`, `BU|R3`); spatial indicators in `roteamento_p3/disparidades_p3.json`; C3 in `c3_cenario_proprio.json`; SMTR validation in `gps_calibracao/06_comparacao_ganhos.json`; boarding limit in `embarques_comparacao.json`; cycle infrastructure in `rede_cicloviaria_2026-12-09/tab*.csv`.
+Other numbers: income share in `roteamento_p3/auditoria_tarifas_p3.json` (entries `BU|R1`, `BU|R2`, `BU|R3`); spatial indicators in `roteamento_p3/disparidades_p3.json`; C3 in `c3_cenario_proprio.json`; SMTR validation in `gps_calibracao/06_comparacao_ganhos.json`; walking and boardings of C1 and C2, value of time, price per ride and stability of the gains over the nine observed days in `artigos_chamadas_2026-12-22/diagnosticos_v14/*.json`; boarding limit in `embarques_comparacao.json`; cycle infrastructure in `rede_cicloviaria_2026-12-09/tab*.csv`.
 
 ## 8. Pending
 
