@@ -62,6 +62,14 @@ def draw_base(ax, bounds, nivel="bairro", escala=1.0):
                 _cache["terra"] = unary_union([g.buffer(900) for g in v.geometry.simplify(200)]).buffer(-300).simplify(60)
                 pk.write_bytes(_cache["terra"].wkb)
         _patches(ax, [_cache["terra"].intersection(box(*bb))], LAND, 0.5, rasterized=False)
+    # 11/12/2026: mar e baías (Enseada de Botafogo, Baía de Guanabara) a partir da linha de costa do OSM (basemap/mar_osm.py);
+    # antes, no nível 'cidade' a terra era um envoltório das vias que cobria a enseada, e nos demais níveis o mar ficava com a cor da terra
+    if "mar" not in _cache:
+        pm = GPKG.parent / "mar_osm.wkb"
+        from shapely import wkb as _wkb
+        _cache["mar"] = _wkb.loads(pm.read_bytes()) if pm.exists() else None
+    if _cache["mar"] is not None:
+        _patches(ax, [_cache["mar"].intersection(box(*bb))], SEA, 0.9, rasterized=False)
     ag = _camada("agua", bb)
     if len(ag):
         _patches(ax, ag.geometry, WATER, 1)
